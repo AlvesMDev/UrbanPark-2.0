@@ -12,7 +12,7 @@ namespace backUrbanPark.Repository
     {
 
         // String de conexão com os dados do servidor MySQL/MariaDB
-        private static readonly string stringDeConexao = "Server=10.91.45.36;Port=3306;Database=urbanpark;Uid=admin;Pwd=12345678;SslMode=None;Connection Timeout=15;";
+        private static readonly string stringDeConexao = "Server=10.91.45.41;Port=3306;Database=urbanpark;Uid=admin;Pwd=123456;SslMode=None;Connection Timeout=15;";
 
 
         /// <summary>
@@ -47,7 +47,7 @@ namespace backUrbanPark.Repository
             }
         }
 
-       
+
         /// <summary>
         /// Executa comandos que modificam dados (INSERT, UPDATE, DELETE).
         /// Retorna a quantidade de linhas afetadas ou -1 em caso de erro.
@@ -56,20 +56,16 @@ namespace backUrbanPark.Repository
         {
             using (var conexao = new MySqlConnection(stringDeConexao))
             {
-                // Associa o comando à conexão aberta
                 command.Connection = conexao;
 
                 try
                 {
                     conexao.Open();
-
-                    // ExecuteNonQuery executa a instrução e retorna o número de linhas alteradas
                     return command.ExecuteNonQuery();
                 }
-                catch (MySqlException ex)
+                catch (MySqlException)
                 {
-                    Console.WriteLine($"Erro de Banco de Dados: {ex.Message}");
-                    return -1;
+                    throw;
                 }
             }
         }

@@ -1,4 +1,5 @@
-﻿using backUrbanPark.Model.DTO;
+﻿using backUrbanPark.Model;
+using backUrbanPark.Model.DTO;
 using backUrbanPark.Repository;
 using System;
 using System.Collections.Generic;
@@ -17,6 +18,8 @@ namespace frmUrbanPark
         private string _numVaga;
         private int _idVaga;
 
+        private DadosEntradaVeiculo? dadosVeiculo = null;
+
         public frmRegistrarEntrada()
         {
             InitializeComponent();
@@ -32,15 +35,24 @@ namespace frmUrbanPark
         {
             txtVagaSelecionada.Text = _numVaga;
             txtVagaSelecionada.Enabled = false;
+
+            dtInfoDtEntrada.Value = DateTime.Now.Date;
+            dtInfoHrEntrada.Value = DateTime.Today
+                .AddHours(DateTime.Now.Hour)
+                .AddMinutes(DateTime.Now.Minute);
+                
+            dtInfoHrEntrada.Enabled = false;
+            dtInfoDtEntrada.Enabled = false;
         }
 
         private void btnBuscarPorPlaca_Click(object sender, EventArgs e)
         {
-            DadosEntradaVeiculo? dadosVeiculo = new DadosEntradaVeiculo();
+            dadosVeiculo = new DadosEntradaVeiculo();
 
             dadosVeiculo = EntradaRepository.BuscarDadosPorPlaca(mskPlacaveiculo.Text);
 
-            if (dadosVeiculo == null) {
+            if (dadosVeiculo == null)
+            {
 
                 MessageBox.Show("Veiculo não encontrado",
                     "Atenção",
@@ -60,5 +72,40 @@ namespace frmUrbanPark
             txtCorModelo.Text = $"{dadosVeiculo.Cor}/{dadosVeiculo.Modelo}";
 
         }
+
+        private void btnRegistrarEntrada_Click(object sender, EventArgs e)
+        {
+            // Criar um objeto de movimentação 
+            // Informações necessárias - Data/Hora, IdVaga, IdVeiculo e IdFuncionario
+
+            if (dadosVeiculo == null)
+            {
+                MessageBox.Show("Não foi possível validar o veículo");
+                return;
+            }
+
+            DateTime dataHoraEntrada = dtInfoDtEntrada.Value.Date
+                .AddHours(dtInfoHrEntrada.Value.Hour)
+                .AddMinutes(dtInfoHrEntrada.Value.Minute)
+                .AddSeconds(dtInfoHrEntrada.Value.Second);
+
+            int idVeiculo = dadosVeiculo.IdVeiculo;
+            int idVaga = this._idVaga;
+            int idFuncionario = 3;
+
+            Movimentacao novaMovimentacao = new Movimentacao(
+                idVeiculo,
+                idVaga,
+                idFuncionario,
+                dataHoraEntrada
+            );
+            if (MovimentacaoRepository.RegistrarEntrada(novaMovimentacao))
+            {
+                MessageBox.Show("Movimentação registrada com sucesso", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                //
+            }
+        }
     }
 }
+

@@ -19,6 +19,7 @@ namespace frmUrbanPark
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRegistrarEntrada));
             pnlCabecalho = new Panel();
             picLogo = new Label();
             lblTitulo = new Label();
@@ -41,15 +42,18 @@ namespace frmUrbanPark
             dtInfoHrEntrada = new DateTimePicker();
             btnRegistrarEntrada = new Button();
             btnCancelar = new Button();
+            pictureBox1 = new PictureBox();
             pnlCabecalho.SuspendLayout();
             grpBuscarVeiculo.SuspendLayout();
             grpDadosVeiculo.SuspendLayout();
             grpMovimentacao.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlCabecalho
             // 
             pnlCabecalho.BackColor = Color.FromArgb(15, 65, 125);
+            pnlCabecalho.Controls.Add(pictureBox1);
             pnlCabecalho.Controls.Add(picLogo);
             pnlCabecalho.Controls.Add(lblTitulo);
             pnlCabecalho.Controls.Add(lblSubtitulo);
@@ -119,6 +123,7 @@ namespace frmUrbanPark
             // 
             // mskPlacaveiculo
             // 
+            mskPlacaveiculo.BackColor = Color.FromArgb(235, 239, 245);
             mskPlacaveiculo.Font = new Font("Segoe UI", 14F);
             mskPlacaveiculo.Location = new Point(195, 43);
             mskPlacaveiculo.Name = "mskPlacaveiculo";
@@ -288,6 +293,7 @@ namespace frmUrbanPark
             btnRegistrarEntrada.TabIndex = 4;
             btnRegistrarEntrada.Text = "Registrar Entrada";
             btnRegistrarEntrada.UseVisualStyleBackColor = false;
+            btnRegistrarEntrada.Click += btnRegistrarEntrada_Click;
             // 
             // btnCancelar
             // 
@@ -302,6 +308,15 @@ namespace frmUrbanPark
             btnCancelar.TabIndex = 5;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = false;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(45, 22);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(61, 83);
+            pictureBox1.TabIndex = 3;
+            pictureBox1.TabStop = false;
             // 
             // frmRegistrarEntrada
             // 
@@ -331,6 +346,7 @@ namespace frmUrbanPark
             grpDadosVeiculo.PerformLayout();
             grpMovimentacao.ResumeLayout(false);
             grpMovimentacao.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -362,5 +378,6 @@ namespace frmUrbanPark
 
         private System.Windows.Forms.Button btnRegistrarEntrada;
         private System.Windows.Forms.Button btnCancelar;
+        private PictureBox pictureBox1;
     }
 }

@@ -19,6 +19,7 @@ namespace frmUrbanPark
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRegistrarSaida));
             pnlCabecalho = new Panel();
             picLogo = new Label();
             lblTitulo = new Label();
@@ -50,16 +51,19 @@ namespace frmUrbanPark
             lblValorAPagar = new Label();
             btnRegistrarSaida = new Button();
             btnCancelar = new Button();
+            pictureBox1 = new PictureBox();
             pnlCabecalho.SuspendLayout();
             grpBuscarVeiculo.SuspendLayout();
             grpDadosVeiculo.SuspendLayout();
             grpMovimentacao.SuspendLayout();
             grpCalculo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlCabecalho
             // 
             pnlCabecalho.BackColor = Color.FromArgb(15, 65, 125);
+            pnlCabecalho.Controls.Add(pictureBox1);
             pnlCabecalho.Controls.Add(picLogo);
             pnlCabecalho.Controls.Add(lblTitulo);
             pnlCabecalho.Controls.Add(lblSubtitulo);
@@ -430,6 +434,15 @@ namespace frmUrbanPark
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = false;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(42, 22);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(61, 83);
+            pictureBox1.TabIndex = 4;
+            pictureBox1.TabStop = false;
+            // 
             // frmRegistrarSaida
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -460,6 +473,7 @@ namespace frmUrbanPark
             grpMovimentacao.PerformLayout();
             grpCalculo.ResumeLayout(false);
             grpCalculo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -501,5 +515,6 @@ namespace frmUrbanPark
 
         private System.Windows.Forms.Button btnRegistrarSaida;
         private System.Windows.Forms.Button btnCancelar;
+        private PictureBox pictureBox1;
     }
 }
