@@ -429,6 +429,7 @@ namespace frmUrbanPark
             btnRegistrarSaida.TabIndex = 5;
             btnRegistrarSaida.Text = "Registrar Saída";
             btnRegistrarSaida.UseVisualStyleBackColor = false;
+            btnRegistrarSaida.Click += btnRegistrarSaida_Click;
             // 
             // btnCancelar
             // 

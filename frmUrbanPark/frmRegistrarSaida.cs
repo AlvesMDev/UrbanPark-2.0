@@ -22,6 +22,8 @@ namespace frmUrbanPark
         private int _idVaga;
 
         private DadosSaidaVeiculo? dadosSaida = null;
+        private decimal vlrPagamento = 0;
+        DateTime dataHoraSaida;
 
 
         public frmRegistrarSaida()
@@ -81,7 +83,7 @@ namespace frmUrbanPark
         private void frmRegistrarSaida_Load(object sender, EventArgs e)
         {
 
-             dadosSaida = SaidaVeiculoRepository.BuscarMovimentacaoAbertaPorIdVaga(_idVaga);
+            dadosSaida = SaidaVeiculoRepository.BuscarMovimentacaoAbertaPorIdVaga(_idVaga);
             if (dadosSaida == null)
             {
                 MessageBox.Show("Movimentação não encontrado", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
@@ -96,7 +98,7 @@ namespace frmUrbanPark
 
             atualizarHorariSaida();
 
-            DateTime dataHoraSaida = dtInfoDtSaida.Value
+           dataHoraSaida = dtInfoDtSaida.Value
                 .AddHours(dtInfoHrSaida.Value.Hour)
                 .AddMinutes(dtInfoHrSaida.Value.Minute)
                 .AddSeconds(dtInfoHrSaida.Value.Second);
@@ -119,7 +121,7 @@ namespace frmUrbanPark
 
             TimeSpan diferenca = hFim - hInicio;
 
-            
+
 
             int qtdHoras = diferenca.Hours;
             int qtdMinutos = diferenca.Minutes;
@@ -129,9 +131,9 @@ namespace frmUrbanPark
 
 
 
-            decimal vlrPagamento = TarifaService.CalcularPagamento(qtdDias, qtdHoras, qtdMinutos);
+             vlrPagamento = TarifaService.CalcularPagamento(qtdDias, qtdHoras, qtdMinutos);
 
-          
+
 
             if (qtdDias >= 1)
             {
@@ -155,12 +157,45 @@ namespace frmUrbanPark
             }
             lblValorAPagar.Text = vlrPagamento.ToString("C2");
 
-            SaidaVeiculoRepository.RegistrarSaida(dadosSaida.IdMovimentacao, hFim, vlrPagamento);
 
         }
 
+        private void btnRegistrarSaida_Click(object sender, EventArgs e)
+        {
 
+            if(dadosSaida == null)
+            {
+                MessageBox.Show("Movimentação não encontrada!",
+                    "Atenção",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Exclamation);
+                
+                return;
 
+            }
 
+            SaidaVeiculoRepository.RegistrarSaida(
+                dadosSaida.IdMovimentacao,
+                dataHoraSaida,
+                vlrPagamento
+            );
+
+            bool sucesso = SaidaVeiculoRepository.RegistrarSaida(
+                dadosSaida.IdMovimentacao,
+                dataHoraSaida,
+                vlrPagamento
+            );
+
+            if (sucesso)
+            {
+                MessageBox.Show("Movimentação registrada com sucesso",
+                    "Sucesso",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+                this.DialogResult = DialogResult.OK;
+            }
+
+        }
     }
 }
