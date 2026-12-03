@@ -21,6 +21,7 @@ namespace frmUrbanPark
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRegistrarSaida));
             pnlCabecalho = new Panel();
+            pictureBox1 = new PictureBox();
             picLogo = new Label();
             lblTitulo = new Label();
             lblSubtitulo = new Label();
@@ -51,13 +52,12 @@ namespace frmUrbanPark
             lblValorAPagar = new Label();
             btnRegistrarSaida = new Button();
             btnCancelar = new Button();
-            pictureBox1 = new PictureBox();
             pnlCabecalho.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             grpBuscarVeiculo.SuspendLayout();
             grpDadosVeiculo.SuspendLayout();
             grpMovimentacao.SuspendLayout();
             grpCalculo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlCabecalho
@@ -71,6 +71,15 @@ namespace frmUrbanPark
             pnlCabecalho.Name = "pnlCabecalho";
             pnlCabecalho.Size = new Size(984, 125);
             pnlCabecalho.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(42, 22);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(61, 83);
+            pictureBox1.TabIndex = 4;
+            pictureBox1.TabStop = false;
             // 
             // picLogo
             // 
@@ -235,6 +244,7 @@ namespace frmUrbanPark
             txtNumeroVaga.Size = new Size(115, 35);
             txtNumeroVaga.TabIndex = 6;
             txtNumeroVaga.TextAlign = ContentAlignment.MiddleCenter;
+            txtNumeroVaga.Click += txtNumeroVaga_Click;
             // 
             // grpMovimentacao
             // 
@@ -434,15 +444,6 @@ namespace frmUrbanPark
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = false;
             // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(42, 22);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(61, 83);
-            pictureBox1.TabIndex = 4;
-            pictureBox1.TabStop = false;
-            // 
             // frmRegistrarSaida
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -463,8 +464,10 @@ namespace frmUrbanPark
             Name = "frmRegistrarSaida";
             StartPosition = FormStartPosition.CenterParent;
             Text = "UrbanPark - Registrar Saída";
+            Load += frmRegistrarSaida_Load;
             pnlCabecalho.ResumeLayout(false);
             pnlCabecalho.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             grpBuscarVeiculo.ResumeLayout(false);
             grpBuscarVeiculo.PerformLayout();
             grpDadosVeiculo.ResumeLayout(false);
@@ -473,7 +476,6 @@ namespace frmUrbanPark
             grpMovimentacao.PerformLayout();
             grpCalculo.ResumeLayout(false);
             grpCalculo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 

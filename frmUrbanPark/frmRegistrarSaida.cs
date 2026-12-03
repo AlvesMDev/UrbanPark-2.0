@@ -1,8 +1,13 @@
-﻿using System;
+﻿using backUrbanPark.Model;
+using backUrbanPark.Model.DTO;
+using backUrbanPark.Repository;
+using backUrbanPark.Service;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Text;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,16 +15,152 @@ using System.Windows.Forms;
 
 namespace frmUrbanPark
 {
+
     public partial class frmRegistrarSaida : Form
     {
+        private string _numVaga;
+        private int _idVaga;
+
+        private DadosSaidaVeiculo? dadosSaida = null;
+
+
         public frmRegistrarSaida()
         {
             InitializeComponent();
+        }
+
+        public frmRegistrarSaida(string numVaga, int idVaga) : this()
+        {
+            _numVaga = numVaga;
+            _idVaga = idVaga;
         }
 
         private void btnBuscarPorPlaca_Click(object sender, EventArgs e)
         {
 
         }
+
+        private void grpBuscarVeiculo_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtDtHoraEntrada_Click(object sender, EventArgs e)
+        {
+            dtInfoHrSaida.Value = DateTime.Today
+                .AddHours(DateTime.Now.Hour)
+                .AddMinutes(DateTime.Now.Minute);
+        }
+
+        private void lblInfoTempoPermanencia_Click(object sender, EventArgs e)
+        {
+            string tempoPermanencia = lblInfoTempoPermanencia.Text;
+
+            if (TimeSpan.TryParse(tempoPermanencia, out TimeSpan tempo))
+            {
+                MessageBox.Show($"Tempo de permanência: {tempo}");
+            }
+            else
+            {
+                MessageBox.Show("Formato de tempo inválido. Use o formato hh:mm:ss.");
+            }
+
+
+        }
+
+        private void txtNomeCliente_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtNumeroVaga_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void frmRegistrarSaida_Load(object sender, EventArgs e)
+        {
+
+             dadosSaida = SaidaVeiculoRepository.BuscarMovimentacaoAbertaPorIdVaga(_idVaga);
+            if (dadosSaida == null)
+            {
+                MessageBox.Show("Movimentação não encontrado", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            mskPlacaveiculo.Text = dadosSaida.Placa;
+            txtNomeCliente.Text = dadosSaida.NomeCliente;
+            txtCorModelo.Text = $"{dadosSaida.Cor}/{dadosSaida.Modelo}";
+            txtNumeroVaga.Text = dadosSaida.NumeroVaga.ToString();
+            txtDtHoraEntrada.Text = dadosSaida.DataHoraEntrada.ToString();
+
+            atualizarHorariSaida();
+
+            DateTime dataHoraSaida = dtInfoDtSaida.Value
+                .AddHours(dtInfoHrSaida.Value.Hour)
+                .AddMinutes(dtInfoHrSaida.Value.Minute)
+                .AddSeconds(dtInfoHrSaida.Value.Second);
+
+            calcularDiferencaPermanencia(dadosSaida.DataHoraEntrada, dataHoraSaida);
+        }
+        private void atualizarHorariSaida()
+        {
+
+            dtInfoDtSaida.Value = DateTime.Now.Date;
+            dtInfoHrSaida.Value = DateTime.Today
+           .AddHours(DateTime.Now.Hour)
+           .AddMinutes(DateTime.Now.Minute);
+        }
+
+
+        private void calcularDiferencaPermanencia(DateTime hInicio, DateTime hFim)
+
+        {
+
+            TimeSpan diferenca = hFim - hInicio;
+
+            
+
+            int qtdHoras = diferenca.Hours;
+            int qtdMinutos = diferenca.Minutes;
+            int qtdDias = diferenca.Days;
+
+            //
+
+
+
+            decimal vlrPagamento = TarifaService.CalcularPagamento(qtdDias, qtdHoras, qtdMinutos);
+
+          
+
+            if (qtdDias >= 1)
+            {
+
+                lblInfoTempoPermanencia.Text =
+
+            $"{qtdDias.ToString()} {(qtdDias > 1 ? "dias" : "dia")}, " +
+
+            $"{qtdHoras:D2}:{qtdMinutos:D2}";
+
+                // Operador ternário
+
+            }
+
+            else
+
+            {
+
+                lblInfoTempoPermanencia.Text = $"{qtdHoras:D2}:{qtdMinutos:D2}";
+
+            }
+            lblValorAPagar.Text = vlrPagamento.ToString("C2");
+
+            SaidaVeiculoRepository.RegistrarSaida(dadosSaida.IdMovimentacao, hFim, vlrPagamento);
+
+        }
+
+
+
+
     }
 }
