@@ -1,9 +1,14 @@
 ﻿# 🅿️ UrbanPark — Sistema de Gestão de Estacionamento
 
-\<p align="center">   Sistema desktop para gerenciamento e controle operacional de estacionamento. \</p>
+<p align="center">
+  Sistema desktop para gerenciamento e controle operacional de estacionamento.
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/C%23-Desenvolvimento-512BD4?logo=csharp&logoColor=white](https://img.shields.io/badge/C%23-Desenvolvimento-512BD4?logo=csharp\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Windows%20Forms-Desktop-0078D4?logo=windows&logoColor=white](https://img.shields.io/badge/Windows%20Forms-Desktop-0078D4?logo=windows\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Status-Em%20desenvolvimento-orange](https://img.shields.io/badge/Status-Em%20desenvolvimento-orange)" /> \</p>
-
+<p align="center">
+  <img src="https://img.shields.io/badge/C%23-Desenvolvimento-512BD4?logo=csharp&logoColor=white" />
+  <img src="https://img.shields.io/badge/Windows%20Forms-Desktop-0078D4?logo=windows&logoColor=white" />
+  <img src="https://img.shields.io/badge/Status-Em%20desenvolvimento-orange" />
+</p>
 ---
 
 ## 📌 Sobre o projeto
